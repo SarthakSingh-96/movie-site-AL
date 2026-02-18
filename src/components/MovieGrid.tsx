@@ -1,0 +1,19 @@
+"use client";
+
+import { Movie } from "@/types/movie";
+import MovieCard from "./MovieCard";
+
+interface MovieGridProps {
+  movies: Movie[];
+  onSelect: (movieId: number) => void;
+}
+
+export default function MovieGrid({ movies, onSelect }: MovieGridProps) {
+  return (
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      {movies.map((movie) => (
+        <MovieCard key={movie.id} movie={movie} onSelect={onSelect} />
+      ))}
+    </div>
+  );
+}
